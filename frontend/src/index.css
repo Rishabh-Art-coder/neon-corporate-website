@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1224;
+  --color-card: #14213a;
+  --color-neon: #22e4f5;
+}
+
+body {
+  background: var(--color-navy);
+  color: white;
+}

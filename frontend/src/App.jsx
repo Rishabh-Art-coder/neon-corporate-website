@@ -1,11 +1,13 @@
 
 import './App.css'
-
+import Navbar from './components/Navbar'
 function App() {
 
-  return (<h1 className='bg-sky-50'>
-    India is biggest country
-  </h1>)
+  return (
+    <>
+      <Navbar />
+    </>
+  )
 }
 
 export default App
