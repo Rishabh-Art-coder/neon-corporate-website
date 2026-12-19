@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const tabs = ["Track Shipment", "Request Quote", "Trade Enquiry"];
 
-const fields = {
+const field = {
   "Track Shipment": [
     { name: "tracking", placeholder: "B/L or Container Number", required: true },
     { name: "origin", placeholder: "Origin Country" },
@@ -76,7 +76,7 @@ export default function TrackingForm() {
           onSubmit={handleSubmit}
           className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-5"
         >
-          {fields[active].map((f) => (
+          {field[active].map((f) => (
             <input
               key={f.name}
               name={f.name}
