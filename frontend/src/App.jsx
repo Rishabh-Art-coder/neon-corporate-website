@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import TrackingForm from './Pages/Home/sections/HeroSection/TrackingForm';
 import FreightStrip from './Pages/Home/sections/HeroSection/FreightStrip';
-
+import Services from './Pages/Home/sections/ServicesSection/Services';
 export default function App() {
   return (
     <>
@@ -13,6 +13,7 @@ export default function App() {
         <Hero />
         <TrackingForm />
         <FreightStrip />
+        <Services />
       </main>
     </>
   );
