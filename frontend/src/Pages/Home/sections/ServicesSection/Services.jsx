@@ -2,9 +2,11 @@
 import services from "../../../../data/services.js"
 import SectionTitle from "../../../../components/ui/SectionTitle"
 export default function Services() {
+
+  const tittle = "Our Comprehensive Services";
   return (
     <section id="services" className="mx-auto max-w-6xl px-4 py-14">
-      <SectionTitle />
+      <SectionTitle tittle = {tittle} />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {services.map(({ icon: Icon, title, desc }) => (
