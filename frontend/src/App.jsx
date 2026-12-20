@@ -5,6 +5,7 @@ import Hero from "./components/Hero";
 import TrackingForm from './Pages/Home/sections/HeroSection/TrackingForm';
 import FreightStrip from './Pages/Home/sections/HeroSection/FreightStrip';
 import Services from './Pages/Home/sections/ServicesSection/Services';
+import ProductPortfilio from './Pages/Home/sections/ProductsPortfilio/ProductPortfilio';
 export default function App() {
   return (
     <>
@@ -14,6 +15,7 @@ export default function App() {
         <TrackingForm />
         <FreightStrip />
         <Services />
+        <ProductPortfilio />
       </main>
     </>
   );
