@@ -48,19 +48,22 @@ export default function TrackingForm() {
     e.target.reset();
   };
   return (
-    <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-4">
+    <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
       <div className="rounded-xl border border-white/15 bg-card/90 p-5 backdrop-blur">
         <h2 className="text-lg font-semibold">Track Shipment &amp; Trade Enquiry</h2>
 
         {/* Tabs */}
-        <div role="tablist" className="mt-3 flex gap-6 border-b border-white/10 text-sm">
+        <div
+          role="tablist"
+          className="mt-3 flex gap-4 overflow-x-auto whitespace-nowrap border-b border-white/10 text-sm sm:gap-6"
+        >
           {tabs.map((tab) => (
             <button
               key={tab}
               role="tab"
               aria-selected={active === tab}
               onClick={() => switchTab(tab)}
-              className={`border-b-2 px-1 pb-2 transition ${active === tab
+              className={`shrink-0 border-b-2 px-1 pb-2 transition ${active === tab
                 ? "border-neon font-semibold text-neon"
                 : "border-transparent text-gray-400 hover:text-white"
                 }`}

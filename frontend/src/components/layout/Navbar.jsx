@@ -22,24 +22,24 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2 text-neon">
+        <a href="#home" className="flex shrink-0 items-center gap-2 text-neon">
           <FiGlobe className="text-4xl" />
-          <span className="leading-tight">
+          <span className="leading-tight whitespace-nowrap">
             <span className="block text-xl font-bold">RELANCE</span>
             <span className="block text-xs tracking-widest">GLOBAL TRADE</span>
           </span>
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden gap-6 text-sm lg:flex">
+        <ul className="hidden gap-4 text-sm lg:flex xl:gap-6">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => handleClick(link.href)}
-                className={`border-b-2 pb-1 transition hover:text-neon ${
+                className={`whitespace-nowrap border-b-2 pb-1 transition hover:text-neon ${
                   active === link.href
                     ? "border-neon text-neon"
                     : "border-transparent"
@@ -52,11 +52,11 @@ export default function Navbar() {
         </ul>
 
         {/* Desktop buttons */}
-        <div className="hidden items-center gap-3 text-sm font-semibold lg:flex">
-          <button className="rounded-md border border-white/20 px-4 py-2 hover:border-neon">
+        <div className="hidden shrink-0 items-center gap-3 text-sm font-semibold lg:flex">
+          <button className="whitespace-nowrap rounded-md border border-white/20 px-4 py-2 hover:border-neon">
             Client Portal
           </button>
-          <button className="rounded-md bg-neon px-4 py-2 text-navy shadow-lg shadow-neon/40">
+          <button className="whitespace-nowrap rounded-md bg-neon px-4 py-2 text-navy shadow-lg shadow-neon/40">
             Get a Quote
           </button>
         </div>
@@ -74,7 +74,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-white/10 px-4 py-4 lg:hidden">
+        <div className="border-t border-white/10 px-4 py-4 sm:px-6 lg:hidden">
           <ul className="space-y-3">
             {links.map((link) => (
               <li key={link.href}>

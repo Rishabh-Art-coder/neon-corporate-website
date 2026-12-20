@@ -6,6 +6,11 @@
   --color-neon: #22e4f5;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-navy);
   color: white;

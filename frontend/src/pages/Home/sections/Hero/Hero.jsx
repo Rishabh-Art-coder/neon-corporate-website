@@ -4,14 +4,14 @@ export default function Hero() {
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-right"
-        style={{ backgroundImage: "url('.././public/hero.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero.jpg')" }}
       />
       {/* Dark overlay taaki text saaf dikhe */}
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/20" />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy to-transparent" />
 
       {/* Content */}
-      <div className="relative mx-auto max-w-6xl px-4 py-20 lg:py-28">
+      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="max-w-xl">
           <span className="inline-block rounded-md border border-neon/50 bg-neon/10 px-3 py-1 text-sm font-semibold text-neon">
             NEON CORPORATE GROUP
