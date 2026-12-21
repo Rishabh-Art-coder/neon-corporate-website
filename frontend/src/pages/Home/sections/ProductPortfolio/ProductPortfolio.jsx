@@ -1,5 +1,5 @@
-import SectionTitle from "../../../../components/ui/SectionTitle.jsx";
-import { products } from "../../../../data/products.js";
+import SectionTitle from "@/components/ui/SectionTitle.jsx";
+import { products } from "@/data/products.js";
 
 export default function ProductPortfolio() {
   return (

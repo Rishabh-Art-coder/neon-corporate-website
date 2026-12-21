@@ -6,7 +6,7 @@ import {
   FaFileAlt,
 } from "react-icons/fa";
 
- const services = [
+export const services = [
   {
     icon: FaShip,
     title: "Sea Freight",
@@ -33,5 +33,3 @@ import {
     desc: "Rapid Customs Brokerage",
   },
 ];
-
-export default services;

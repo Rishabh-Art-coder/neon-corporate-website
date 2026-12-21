@@ -1,6 +1,6 @@
-import services from "../../../../data/services.js";
-import Card from "../../../../components/ui/Card.jsx";
-import SectionTitle from "../../../../components/ui/SectionTitle.jsx";
+import { services } from "@/data/services.js";
+import Card from "@/components/ui/Card.jsx";
+import SectionTitle from "@/components/ui/SectionTitle.jsx";
 
 export default function Services() {
   return (

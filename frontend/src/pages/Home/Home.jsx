@@ -2,7 +2,7 @@ import Hero from "./sections/Hero/Hero";
 import TrackingForm from "./sections/Hero/TrackingForm";
 import FreightStrip from "./sections/Hero/FreightStrip";
 import Services from "./sections/Services/Services";
-import ProductPortfolio from "./sections/ProductsPortfolio/ProductPortfolio";
+import ProductPortfolio from "./sections/ProductPortfolio/ProductPortfolio";
 import Procurement from "./sections/Procurement/Procurement";
 import Compliance from "./sections/Compliance/Compliance";
 

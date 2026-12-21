@@ -1,5 +1,5 @@
-import { documentation } from "../../../../data/compilanceData.js";
-import SectionTitle from "../../../../components/ui/SectionTitle.jsx";
+import { documentation } from "@/data/compliance.js";
+import SectionTitle from "@/components/ui/SectionTitle.jsx";
 
 export default function Compliance() {
   return (

@@ -1,7 +1,7 @@
 import { FaCheck } from "react-icons/fa";
-import { procurement, whyProcurement } from "../../../../data/procurement.js";
-import SectionTitle from "../../../../components/ui/SectionTitle.jsx";
-import ProcurementCard from "../../../../components/ui/ProcurementCard.jsx";
+import { procurement, whyProcurement } from "@/data/procurement.js";
+import SectionTitle from "@/components/ui/SectionTitle.jsx";
+import ProcurementCard from "./ProcurementCard.jsx";
 
 export default function Procurement() {
   return (
