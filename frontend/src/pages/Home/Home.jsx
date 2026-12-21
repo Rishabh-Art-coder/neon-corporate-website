@@ -4,6 +4,7 @@ import FreightStrip from "./sections/Hero/FreightStrip";
 import Services from "./sections/Services/Services";
 import ProductPortfolio from "./sections/ProductsPortfolio/ProductPortfolio";
 import Procurement from "./sections/Procurement/Procurement";
+import Compliance from "./sections/Compliance/Compliance";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Services />
       <ProductPortfolio />
       <Procurement />
+      <Compliance />
     </main>
   );
 }
