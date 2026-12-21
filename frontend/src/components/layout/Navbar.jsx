@@ -27,7 +27,7 @@ export default function Navbar() {
         <a href="#home" className="flex shrink-0 items-center gap-2 text-neon">
           <FiGlobe className="text-4xl" />
           <span className="leading-tight whitespace-nowrap">
-            <span className="block text-xl font-bold">RELANCE</span>
+            <span className="block text-xl font-bold">NEON CORPORATE</span>
             <span className="block text-xs tracking-widest">GLOBAL TRADE</span>
           </span>
         </a>
