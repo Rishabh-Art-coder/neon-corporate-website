@@ -5,6 +5,7 @@ import Services from "./sections/Services/Services";
 import ProductPortfolio from "./sections/ProductPortfolio/ProductPortfolio";
 import Procurement from "./sections/Procurement/Procurement";
 import Compliance from "./sections/Compliance/Compliance";
+import Quality from "./sections/Quality/Quality";
 
 export default function Home() {
   return (
@@ -15,7 +16,10 @@ export default function Home() {
       <Services />
       <ProductPortfolio />
       <Procurement />
-      <Compliance />
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 sm:px-6 lg:px-8 xl:grid-cols-2">
+        <Compliance />
+        <Quality />
+      </div>
     </main>
   );
 }
