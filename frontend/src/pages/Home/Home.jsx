@@ -6,6 +6,7 @@ import ProductPortfolio from "./sections/ProductPortfolio/ProductPortfolio";
 import Procurement from "./sections/Procurement/Procurement";
 import Compliance from "./sections/Compliance/Compliance";
 import Quality from "./sections/Quality/Quality";
+import SupplyChain from "./sections/SupplyChain/SupplyChain";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Compliance />
         <Quality />
       </div>
+      <SupplyChain />
     </main>
   );
 }
