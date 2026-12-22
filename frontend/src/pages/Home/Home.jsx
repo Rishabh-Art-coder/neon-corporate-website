@@ -8,6 +8,8 @@ import Compliance from "./sections/Compliance/Compliance";
 import Quality from "./sections/Quality/Quality";
 import SupplyChain from "./sections/SupplyChain/SupplyChain";
 import HowItWorks from "./sections/HowItWorks/HowItWorks";
+import Warehouse from "./sections/Warehouse/Warehouse";
+import GlobalNetwork from "./sections/GlobalNetwork/GlobalNetwork";
 
 export default function Home() {
   return (
@@ -24,6 +26,10 @@ export default function Home() {
       </div>
       <SupplyChain />
       <HowItWorks />
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10 lg:px-8">
+        <Warehouse />
+        <GlobalNetwork />
+      </div>
     </main>
   );
 }
