@@ -23,7 +23,7 @@ export function useNewsletter() {
 
     setStatus({
       type: "success",
-      message: "Subscribed! Trade updates will be sent to your inbox.",
+      message: "Subscribed in demo preview. No backend email was sent.",
     });
     setEmail("");
   };

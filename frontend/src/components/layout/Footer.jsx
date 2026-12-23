@@ -1,13 +1,13 @@
 import { FiGlobe } from "react-icons/fi";
 import {
   footerColumns,
-  footerContact,
+  footerContactActions,
+  footerContactNote,
   footerMeta,
-  footerSocials,
 } from "@/data/footer.js";
 import { useNewsletter } from "@/hooks/useNewsletter.js";
 
-export default function Footer() {
+export default function Footer({ onOpenModal }) {
   const { email, status, handleEmailChange, handleSubscribe } = useNewsletter();
 
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
           <div className="flex flex-col items-start sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <a
               href="#home"
-              className="flex shrink-0 items-center gap-2.5 text-neon"
+              className="flex shrink-0 items-center gap-2.5 text-neon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
             >
               <FiGlobe
                 aria-hidden="true"
@@ -45,7 +45,10 @@ export default function Footer() {
               <ul className="mt-3 space-y-2 text-xs text-gray-400">
                 {links.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} className="transition hover:text-neon">
+                    <a
+                      href={href}
+                      className="transition hover:text-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+                    >
                       {label}
                     </a>
                   </li>
@@ -58,26 +61,24 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-white">Contact Us</h3>
             <ul className="mt-3 space-y-2 text-xs text-gray-400">
-              <li>
-                <a
-                  href={footerContact.phoneHref}
-                  className="transition hover:text-neon"
-                >
-                  Tel {footerContact.phoneLabel}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={footerContact.emailHref}
-                  className="break-all transition hover:text-neon"
-                >
-                  {footerContact.emailLabel}
-                </a>
-              </li>
+              {footerContactActions.map(({ label, modalType }) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal(modalType)}
+                    className="text-left transition hover:text-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
+            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
+              {footerContactNote}
+            </p>
           </div>
 
-          {/* Newsletter & socials */}
+          {/* Newsletter */}
           <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <h3 className="text-sm font-semibold text-white">Newsletter</h3>
 
@@ -99,7 +100,7 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="shrink-0 bg-neon px-4 py-2 text-xs font-semibold text-navy transition hover:brightness-110"
+                className="shrink-0 bg-neon px-4 py-2 text-xs font-semibold text-navy transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
               >
                 Subscribe
               </button>
@@ -115,21 +116,6 @@ export default function Footer() {
                 {status.message}
               </p>
             )}
-
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              {footerSocials.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xs text-gray-300 transition hover:border-neon/60 hover:text-neon"
-                >
-                  <Icon aria-hidden="true" />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 

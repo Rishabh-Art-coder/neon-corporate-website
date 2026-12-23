@@ -1,11 +1,3 @@
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaTwitter,
-  FaYoutube,
-} from "react-icons/fa";
-
 export const footerColumns = [
   {
     title: "Company",
@@ -35,20 +27,14 @@ export const footerColumns = [
   },
 ];
 
-export const footerContact = {
-  phoneLabel: "+1 (800) 555-0199",
-  phoneHref: "tel:+18005550199",
-  emailLabel: "contact@neoncorporate.com",
-  emailHref: "mailto:contact@neoncorporate.com",
-};
-
-export const footerSocials = [
-  { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
-  { label: "Twitter", href: "https://twitter.com", icon: FaTwitter },
-  { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-  { label: "YouTube", href: "https://youtube.com", icon: FaYoutube },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: FaLinkedinIn },
+export const footerContactActions = [
+  { label: "Request a Business Quote", modalType: "quote" },
+  { label: "Submit Import / Export Enquiry", modalType: "enquiry" },
+  { label: "Partner Registration", modalType: "partner" },
 ];
+
+export const footerContactNote =
+  "Direct phone, email, and official social links will be published upon live deployment.";
 
 export const footerMeta = {
   brandName: "NEON CORPORATE",

@@ -11,7 +11,7 @@ export default function App() {
     <>
       <Navbar onOpenModal={modal.openModal} />
       <Home onOpenModal={modal.openModal} />
-      <Footer />
+      <Footer onOpenModal={modal.openModal} />
       <EnquiryModal
         isOpen={modal.isOpen}
         activeType={modal.activeType}
