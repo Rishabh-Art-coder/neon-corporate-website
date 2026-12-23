@@ -1,38 +1,44 @@
+import {
+  FiCheckCircle,
+  FiGlobe,
+  FiMessageSquare,
+  FiUsers,
+} from "react-icons/fi";
+
+export const testimonialsNote =
+  "Verified reviews will be published here only as approved client feedback becomes available.";
+
 export const testimonials = [
   {
-    id: "apex-imports",
-    rating: 5,
-    quote:
-      "Consistent sourcing support and smooth export documentation made our cross-border shipments effortless.",
-    company: "Apex Global Imports",
-    subtitle: "Verified Business Partner",
-    initials: "AG",
+    id: "client-testimonials",
+    icon: FiMessageSquare,
+    title: "Client Testimonials",
+    description:
+      "Direct importer and exporter reviews will be featured here after verified trade engagements.",
+    status: "Verified Reviews Only",
   },
   {
-    id: "meridian-logistics",
-    rating: 5,
-    quote:
-      "Reliable supplier coordination, transparent pricing updates, and timely delivery across every order.",
-    company: "Meridian Trade Group",
-    subtitle: "Verified Business Partner",
-    initials: "MT",
+    id: "partner-feedback",
+    icon: FiUsers,
+    title: "Business Partner Feedback",
+    description:
+      "Partner reflections on supplier coordination, communication clarity, and documentation support.",
+    status: "Pending Approved Entries",
   },
   {
-    id: "horizon-exports",
-    rating: 5,
-    quote:
-      "Professional team that stays proactive from initial procurement through customs clearance and warehousing.",
-    company: "Horizon Industrial Supply",
-    subtitle: "Verified Business Partner",
-    initials: "HI",
+    id: "customer-experiences",
+    icon: FiGlobe,
+    title: "Customer Experiences",
+    description:
+      "Real shipment and sourcing experiences shared with explicit permission from business clients.",
+    status: "Published Upon Approval",
   },
   {
-    id: "solaris-ventures",
-    rating: 5,
-    quote:
-      "Strong quality assurance checks and responsive communication helped us scale into new international markets.",
-    company: "Solaris Trading Co.",
-    subtitle: "Verified Business Partner",
-    initials: "ST",
+    id: "share-feedback",
+    icon: FiCheckCircle,
+    title: "Verified Review Policy",
+    description:
+      "We do not display unverified ratings or placeholder quotes. Authentic partner stories are added after completion.",
+    status: "Transparency Standard",
   },
 ];

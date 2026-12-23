@@ -1,5 +1,5 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { testimonials } from "@/data/testimonials.js";
+import { testimonials, testimonialsNote } from "@/data/testimonials.js";
 import { useCarousel } from "@/hooks/useCarousel.js";
 import SectionTitle from "@/components/ui/SectionTitle.jsx";
 import TestimonialCard from "./TestimonialCard.jsx";
@@ -17,8 +17,9 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="flex min-w-0 flex-col">
       <SectionTitle title="Trusted by Businesses Worldwide" />
+      <p className="mt-2 text-xs text-gray-400">{testimonialsNote}</p>
 
-      <div className="relative mt-6 flex-1">
+      <div className="relative mt-4 flex-1">
         {/* Scrollable cards viewport */}
         <div
           ref={trackRef}

@@ -1,9 +1,9 @@
-export const networkStats = [
-  { value: "120+", label: "Countries Served" },
-  { value: "5,000+", label: "Verified Suppliers" },
+export const networkHighlights = [
+  "International Buyer Network",
+  "Global Supplier Network",
+  "Business Partnership Opportunities",
+  "Buyer & Supplier Enquiry",
 ];
-
-export const networkHighlight = "Partner Network";
 
 export const networkCta = {
   label: "Register as Buyer / Supplier",

@@ -1,4 +1,3 @@
-import { FaShieldAlt } from "react-icons/fa";
 import { FiGlobe } from "react-icons/fi";
 import {
   footerColumns,
@@ -130,11 +129,6 @@ export default function Footer() {
                   <Icon aria-hidden="true" />
                 </a>
               ))}
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-neon/35 bg-card px-2.5 py-1 text-[10px] font-semibold tracking-wide text-gray-200">
-                <FaShieldAlt aria-hidden="true" className="text-neon" />
-                Verified Trade
-              </span>
             </div>
           </div>
         </div>
