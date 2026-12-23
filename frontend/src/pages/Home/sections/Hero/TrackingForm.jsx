@@ -12,7 +12,7 @@ const inputClass =
 const tabSlug = (tab) => tab.toLowerCase().replaceAll(" ", "-");
 
 export default function TrackingForm() {
-  const { active, message, switchTab, handleSubmit } = useTrackingForm(
+  const { active, status, switchTab, handleSubmit } = useTrackingForm(
     trackingTabs[0],
   );
   const activeSlug = tabSlug(active);
@@ -111,9 +111,14 @@ export default function TrackingForm() {
           </button>
         </form>
 
-        {message && (
-          <p role="status" className="mt-3 text-sm text-neon">
-            {message}
+        {status && (
+          <p
+            role="status"
+            className={`mt-3 text-sm ${
+              status.type === "error" ? "text-rose-400" : "text-neon"
+            }`}
+          >
+            {status.text}
           </p>
         )}
       </div>

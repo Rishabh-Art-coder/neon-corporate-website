@@ -11,8 +11,9 @@ export function useCarousel(totalItems) {
     const track = trackRef.current;
     const targetCard = track?.children[nextIndex];
     if (track && targetCard) {
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
       track.scrollTo({
-        left: targetCard.offsetLeft,
+        left: Math.min(targetCard.offsetLeft, maxScrollLeft),
         behavior: "smooth",
       });
     }
@@ -22,17 +23,25 @@ export function useCarousel(totalItems) {
     const track = trackRef.current;
     if (!track || track.children.length === 0) return;
 
-    const { scrollLeft } = track;
-    let closestIndex = 0;
-    let smallestDistance = Infinity;
+    const { scrollLeft, scrollWidth, clientWidth } = track;
+    const maxScrollLeft = Math.max(0, scrollWidth - clientWidth);
 
-    Array.from(track.children).forEach((child, index) => {
-      const distance = Math.abs(child.offsetLeft - scrollLeft);
-      if (distance < smallestDistance) {
-        smallestDistance = distance;
-        closestIndex = index;
-      }
-    });
+    let closestIndex = 0;
+
+    if (scrollLeft <= 2) {
+      closestIndex = 0;
+    } else if (maxScrollLeft > 0 && scrollLeft >= maxScrollLeft - 2) {
+      closestIndex = totalItems - 1;
+    } else {
+      let smallestDistance = Infinity;
+      Array.from(track.children).forEach((child, index) => {
+        const distance = Math.abs(child.offsetLeft - scrollLeft);
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          closestIndex = index;
+        }
+      });
+    }
 
     if (closestIndex !== activeIndex) {
       setActiveIndex(closestIndex);

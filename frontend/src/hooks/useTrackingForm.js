@@ -1,25 +1,42 @@
 import { useState } from "react";
+import { trackingFields } from "@/data/trackingForm.js";
 
 export function useTrackingForm(initialTab) {
   const [active, setActive] = useState(initialTab);
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState(null);
 
   const switchTab = (tab) => {
     setActive(tab);
-    setMessage("");
+    setStatus(null);
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.target));
-    console.log(active, data);
-    setMessage(`${active}: request received. (Demo)`);
+    const formData = new FormData(event.target);
+
+    const missingRequired = trackingFields[active].some((field) => {
+      if (!field.required) return false;
+      return String(formData.get(field.name) ?? "").trim() === "";
+    });
+
+    if (missingRequired) {
+      setStatus({
+        type: "error",
+        text: "Please fill in all required fields.",
+      });
+      return;
+    }
+
+    setStatus({
+      type: "success",
+      text: `${active}: request received. (Demo)`,
+    });
     event.target.reset();
   };
 
   return {
     active,
-    message,
+    status,
     switchTab,
     handleSubmit,
   };

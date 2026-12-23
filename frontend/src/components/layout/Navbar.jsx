@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiGlobe, FiMenu, FiX } from "react-icons/fi";
 import { useActiveSection } from "@/hooks/useActiveSection.js";
 
@@ -16,6 +16,19 @@ const sectionHrefs = links.map((link) => link.href);
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useActiveSection(sectionHrefs, "#home");
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const handleClick = (href) => {
     setActive(href);
