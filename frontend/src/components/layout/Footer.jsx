@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { FaShieldAlt } from "react-icons/fa";
 import { FiGlobe } from "react-icons/fi";
 import {
@@ -7,31 +6,10 @@ import {
   footerMeta,
   footerSocials,
 } from "@/data/footer.js";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { useNewsletter } from "@/hooks/useNewsletter.js";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState(null);
-
-  const handleSubscribe = (event) => {
-    event.preventDefault();
-    const trimmed = email.trim();
-
-    if (!EMAIL_PATTERN.test(trimmed)) {
-      setStatus({
-        type: "error",
-        message: "Please enter a valid email address.",
-      });
-      return;
-    }
-
-    setStatus({
-      type: "success",
-      message: "Subscribed! Trade updates will be sent to your inbox.",
-    });
-    setEmail("");
-  };
+  const { email, status, handleEmailChange, handleSubscribe } = useNewsletter();
 
   return (
     <footer
@@ -116,10 +94,7 @@ export default function Footer() {
                 id="newsletter-email"
                 type="email"
                 value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  if (status) setStatus(null);
-                }}
+                onChange={handleEmailChange}
                 placeholder="Enter your email"
                 className="min-w-0 flex-1 bg-transparent px-3 py-2 text-xs text-white placeholder-gray-400 outline-none"
               />

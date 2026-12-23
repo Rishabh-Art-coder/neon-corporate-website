@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FiGlobe, FiMenu, FiX } from "react-icons/fi";
+import { useActiveSection } from "@/hooks/useActiveSection.js";
 
 const links = [
   { name: "Home", href: "#home" },
@@ -10,33 +11,11 @@ const links = [
   { name: "Contact", href: "#contact" },
 ];
 
+const sectionHrefs = links.map((link) => link.href);
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
-
-  useEffect(() => {
-    const sections = links
-      .map((link) => document.querySelector(link.href))
-      .filter(Boolean);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target?.id) {
-          setActive(`#${visible[0].target.id}`);
-        }
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: [0.1, 0.25, 0.5] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  const [active, setActive] = useActiveSection(sectionHrefs, "#home");
 
   const handleClick = (href) => {
     setActive(href);

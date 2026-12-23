@@ -1,47 +1,18 @@
-import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { testimonials } from "@/data/testimonials.js";
+import { useCarousel } from "@/hooks/useCarousel.js";
 import SectionTitle from "@/components/ui/SectionTitle.jsx";
 import TestimonialCard from "./TestimonialCard.jsx";
 
 export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const trackRef = useRef(null);
-
-  const scrollToSlide = (index) => {
-    const nextIndex = Math.max(0, Math.min(index, testimonials.length - 1));
-    setActiveIndex(nextIndex);
-
-    const track = trackRef.current;
-    const targetCard = track?.children[nextIndex];
-    if (track && targetCard) {
-      track.scrollTo({
-        left: targetCard.offsetLeft,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const handleScroll = () => {
-    const track = trackRef.current;
-    if (!track || track.children.length === 0) return;
-
-    const { scrollLeft } = track;
-    let closestIndex = 0;
-    let smallestDistance = Infinity;
-
-    Array.from(track.children).forEach((child, index) => {
-      const distance = Math.abs(child.offsetLeft - scrollLeft);
-      if (distance < smallestDistance) {
-        smallestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    if (closestIndex !== activeIndex) {
-      setActiveIndex(closestIndex);
-    }
-  };
+  const {
+    activeIndex,
+    trackRef,
+    scrollToSlide,
+    handleScroll,
+    isAtStart,
+    isAtEnd,
+  } = useCarousel(testimonials.length);
 
   return (
     <section id="testimonials" className="flex min-w-0 flex-col">
@@ -74,7 +45,7 @@ export default function Testimonials() {
         <button
           type="button"
           onClick={() => scrollToSlide(activeIndex - 1)}
-          disabled={activeIndex === 0}
+          disabled={isAtStart}
           aria-label="Previous testimonial"
           className="absolute top-1/2 left-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon focus-visible:outline-2 focus-visible:outline-neon disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/15 disabled:hover:text-white"
         >
@@ -85,7 +56,7 @@ export default function Testimonials() {
         <button
           type="button"
           onClick={() => scrollToSlide(activeIndex + 1)}
-          disabled={activeIndex === testimonials.length - 1}
+          disabled={isAtEnd}
           aria-label="Next testimonial"
           className="absolute top-1/2 right-1 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon focus-visible:outline-2 focus-visible:outline-neon disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/15 disabled:hover:text-white"
         >
