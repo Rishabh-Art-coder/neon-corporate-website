@@ -13,7 +13,7 @@ export default function WhyChoose() {
             className="flex items-center gap-3 rounded-xl border border-white/10 bg-card p-3.5 transition hover:border-neon/60 hover:shadow-lg hover:shadow-neon/10"
           >
             <Icon aria-hidden="true" className="shrink-0 text-2xl text-neon" />
-            <h3 className="text-xs font-semibold leading-snug text-white sm:text-[13px]">
+            <h3 className="text-sm font-semibold leading-snug text-white">
               {title}
             </h3>
           </article>

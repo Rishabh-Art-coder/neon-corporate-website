@@ -38,10 +38,10 @@ export default function Footer() {
       id="contact"
       className="bg-gradient-to-b from-[#070f1e] to-[#050b16] text-gray-300"
     >
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_repeat(4,minmax(0,1fr))_1.6fr] lg:gap-6">
+      <div className="container-shell pt-12 pb-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.35fr_repeat(4,minmax(0,1fr))_1.7fr] xl:gap-8">
           {/* Brand */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-start sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <a
               href="#home"
               className="flex shrink-0 items-center gap-2.5 text-neon"
@@ -101,7 +101,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter & socials */}
-          <div className="md:col-span-2 lg:col-span-1">
+          <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <h3 className="text-sm font-semibold text-white">Newsletter</h3>
 
             <form

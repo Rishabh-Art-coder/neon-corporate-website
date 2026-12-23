@@ -9,7 +9,7 @@ export default function Testimonials() {
   const trackRef = useRef(null);
 
   const scrollToSlide = (index) => {
-    const nextIndex = (index + testimonials.length) % testimonials.length;
+    const nextIndex = Math.max(0, Math.min(index, testimonials.length - 1));
     setActiveIndex(nextIndex);
 
     const track = trackRef.current;
@@ -70,24 +70,24 @@ export default function Testimonials() {
           className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-navy via-navy/50 to-transparent"
         />
 
-        {/* Previous button (shown after advancing) */}
-        {activeIndex > 0 && (
-          <button
-            type="button"
-            onClick={() => scrollToSlide(activeIndex - 1)}
-            aria-label="Previous testimonial"
-            className="absolute top-1/2 left-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon"
-          >
-            <FiChevronLeft aria-hidden="true" className="text-base" />
-          </button>
-        )}
+        {/* Previous button */}
+        <button
+          type="button"
+          onClick={() => scrollToSlide(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          aria-label="Previous testimonial"
+          className="absolute top-1/2 left-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon focus-visible:outline-2 focus-visible:outline-neon disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/15 disabled:hover:text-white"
+        >
+          <FiChevronLeft aria-hidden="true" className="text-base" />
+        </button>
 
         {/* Next button */}
         <button
           type="button"
           onClick={() => scrollToSlide(activeIndex + 1)}
+          disabled={activeIndex === testimonials.length - 1}
           aria-label="Next testimonial"
-          className="absolute top-1/2 right-1 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon"
+          className="absolute top-1/2 right-1 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-card/90 text-white shadow-lg backdrop-blur transition hover:border-neon/60 hover:text-neon focus-visible:outline-2 focus-visible:outline-neon disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/15 disabled:hover:text-white"
         >
           <FiChevronRight aria-hidden="true" className="text-base" />
         </button>

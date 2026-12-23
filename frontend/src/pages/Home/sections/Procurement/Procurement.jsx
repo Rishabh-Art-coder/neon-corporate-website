@@ -5,10 +5,7 @@ import ProcurementCard from "./ProcurementCard.jsx";
 
 export default function Procurement() {
   return (
-    <section
-      id="procurement"
-      className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8"
-    >
+    <section id="procurement" className="container-shell pb-14">
       <SectionTitle title="Procurement Solutions - End-to-End Global Sourcing" />
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">

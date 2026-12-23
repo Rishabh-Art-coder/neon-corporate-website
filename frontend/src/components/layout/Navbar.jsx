@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiGlobe, FiMenu, FiX } from "react-icons/fi";
 
 const links = [
   { name: "Home", href: "#home" },
-  { name: "About Us", href: "#about" },
+  { name: "About Us", href: "#why-choose" },
   { name: "Products", href: "#products" },
   { name: "Services", href: "#services" },
   { name: "Global Network", href: "#network" },
@@ -11,9 +11,32 @@ const links = [
 ];
 
 export default function Navbar() {
-  
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target?.id) {
+          setActive(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0.1, 0.25, 0.5] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const handleClick = (href) => {
     setActive(href);
@@ -22,27 +45,35 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <nav className="container-shell flex items-center justify-between gap-4 py-3">
         {/* Logo */}
-        <a href="#home" className="flex shrink-0 items-center gap-2 text-neon">
-          <FiGlobe className="text-4xl" />
+        <a
+          href="#home"
+          onClick={() => handleClick("#home")}
+          className="flex shrink-0 items-center gap-2 text-neon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
+        >
+          <FiGlobe aria-hidden="true" className="text-4xl" />
           <span className="leading-tight whitespace-nowrap">
-            <span className="block text-xl font-bold">NEON CORPORATE</span>
-            <span className="block text-xs tracking-widest">GLOBAL TRADE</span>
+            <span className="block text-xl font-bold tracking-wide">
+              NEON CORPORATE
+            </span>
+            <span className="block text-xs tracking-[0.18em] text-gray-200">
+              GLOBAL TRADE
+            </span>
           </span>
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden gap-4 text-sm lg:flex xl:gap-6">
+        <ul className="hidden gap-5 text-sm lg:flex xl:gap-7">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => handleClick(link.href)}
-                className={`whitespace-nowrap border-b-2 pb-1 transition hover:text-neon ${
+                className={`border-b-2 pb-1 whitespace-nowrap transition hover:text-neon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon ${
                   active === link.href
                     ? "border-neon text-neon"
-                    : "border-transparent"
+                    : "border-transparent text-gray-200"
                 }`}
               >
                 {link.name}
@@ -51,46 +82,68 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop buttons */}
+        {/* Desktop actions */}
         <div className="hidden shrink-0 items-center gap-3 text-sm font-semibold lg:flex">
-          <button className="whitespace-nowrap rounded-md border border-white/20 px-4 py-2 hover:border-neon">
+          <a
+            href="#tracking"
+            className="rounded-md border border-white/20 px-4 py-2 whitespace-nowrap transition hover:border-neon hover:text-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+          >
             Client Portal
-          </button>
-          <button className="whitespace-nowrap rounded-md bg-neon px-4 py-2 text-navy shadow-lg shadow-neon/40">
+          </a>
+          <a
+            href="#contact"
+            className="rounded-md bg-neon px-4 py-2 whitespace-nowrap text-navy shadow-lg shadow-neon/40 transition hover:-translate-y-0.5 hover:shadow-neon/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
+          >
             Get a Quote
-          </button>
+          </a>
         </div>
 
         {/* Mobile menu button */}
         <button
-          className="text-2xl lg:hidden"
+          type="button"
+          className="rounded-md p-1.5 text-2xl transition hover:text-neon focus-visible:outline-2 focus-visible:outline-neon lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
         >
-          {open ? <FiX /> : <FiMenu />}
+          {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
       </nav>
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-white/10 px-4 py-4 sm:px-6 lg:hidden">
-          <ul className="space-y-3">
+        <div className="container-shell border-t border-white/10 py-4 lg:hidden">
+          <ul className="space-y-3 text-sm">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => handleClick(link.href)}
-                  className={active === link.href ? "text-neon" : ""}
+                  className={`block py-0.5 transition hover:text-neon ${
+                    active === link.href ? "font-semibold text-neon" : ""
+                  }`}
                 >
                   {link.name}
                 </a>
               </li>
             ))}
           </ul>
-          <button className="mt-4 w-full rounded-md bg-neon py-2 font-semibold text-navy">
-            Get a Quote
-          </button>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <a
+              href="#tracking"
+              onClick={() => setOpen(false)}
+              className="rounded-md border border-white/20 py-2 text-center text-sm font-semibold transition hover:border-neon hover:text-neon"
+            >
+              Client Portal
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="rounded-md bg-neon py-2 text-center text-sm font-semibold text-navy transition hover:brightness-110"
+            >
+              Get a Quote
+            </a>
+          </div>
         </div>
       )}
     </header>

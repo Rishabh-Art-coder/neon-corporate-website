@@ -23,17 +23,17 @@ export default function Home() {
       <Services />
       <ProductPortfolio />
       <Procurement />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 sm:px-6 lg:px-8 xl:grid-cols-2">
+      <div className="container-shell grid gap-8 pb-14 xl:grid-cols-2">
         <Compliance />
         <Quality />
       </div>
       <SupplyChain />
       <HowItWorks />
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10 lg:px-8">
+      <div className="container-shell grid items-center gap-8 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10">
         <Warehouse />
         <GlobalNetwork />
       </div>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+      <div className="container-shell grid gap-8 pb-16 lg:grid-cols-2 lg:gap-10">
         <WhyChoose />
         <Testimonials />
       </div>

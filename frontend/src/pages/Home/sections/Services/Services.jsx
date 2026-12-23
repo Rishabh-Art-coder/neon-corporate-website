@@ -4,10 +4,7 @@ import SectionTitle from "@/components/ui/SectionTitle.jsx";
 
 export default function Services() {
   return (
-    <section
-      id="services"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8"
-    >
+    <section id="services" className="container-shell py-14">
       <SectionTitle title="Our Comprehensive Services" />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

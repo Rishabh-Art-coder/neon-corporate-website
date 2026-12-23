@@ -15,7 +15,7 @@ export default function CtaBanner() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-neon to-transparent"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
+      <div className="container-shell relative py-10 text-center sm:py-12">
         <h2 className="text-xl font-extrabold uppercase tracking-wide text-white sm:text-2xl lg:text-[28px]">
           {ctaBannerData.heading}
         </h2>

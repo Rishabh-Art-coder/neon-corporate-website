@@ -11,7 +11,7 @@ const items = [
 export default function FreightStrip() {
   return (
     <section className="mt-10 border-y border-white/10 bg-card/60">
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-4 px-4 py-4 text-sm sm:grid-cols-6 sm:px-6 lg:grid-cols-5 lg:px-8">
+      <ul className="container-shell grid grid-cols-2 gap-x-4 gap-y-4 py-4 text-sm sm:grid-cols-6 lg:grid-cols-5">
         {items.map(({ icon: Icon, label }, index) => (
           <li
             key={label}

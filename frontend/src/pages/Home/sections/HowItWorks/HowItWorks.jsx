@@ -5,10 +5,7 @@ const ACTIVE_STEP_COUNT = 5;
 
 export default function HowItWorks() {
   return (
-    <section
-      id="how-it-works"
-      className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8"
-    >
+    <section id="how-it-works" className="container-shell pb-16">
       <SectionTitle title="How Neon Corporate Global Trade Works" />
 
       <ol className="mt-8 flex flex-col lg:flex-row lg:items-start">
@@ -71,7 +68,7 @@ export default function HowItWorks() {
               </div>
 
               <h3
-                className={`mt-2 max-w-[16rem] text-sm font-medium leading-snug lg:mt-4 lg:max-w-[9.5rem] lg:px-1 ${
+                className={`mt-2 max-w-[16rem] text-sm font-medium leading-snug lg:mt-4 lg:max-w-[11rem] lg:px-2 ${
                   isActive ? "text-white" : "text-gray-300"
                 }`}
               >
