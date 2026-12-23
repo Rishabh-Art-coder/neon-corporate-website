@@ -14,10 +14,10 @@ import WhyChoose from "./sections/WhyChoose/WhyChoose";
 import Testimonials from "./sections/Testimonials/Testimonials";
 import CtaBanner from "./sections/CtaBanner/CtaBanner";
 
-export default function Home() {
+export default function Home({ onOpenModal }) {
   return (
     <main>
-      <Hero />
+      <Hero onOpenModal={onOpenModal} />
       <TrackingForm />
       <FreightStrip />
       <Services />
@@ -31,13 +31,13 @@ export default function Home() {
       <HowItWorks />
       <div className="container-shell grid items-center gap-8 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10">
         <Warehouse />
-        <GlobalNetwork />
+        <GlobalNetwork onOpenModal={onOpenModal} />
       </div>
       <div className="container-shell grid gap-8 pb-16 lg:grid-cols-2 lg:gap-10">
         <WhyChoose />
         <Testimonials />
       </div>
-      <CtaBanner />
+      <CtaBanner onOpenModal={onOpenModal} />
     </main>
   );
 }

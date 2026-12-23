@@ -1,4 +1,4 @@
-export default function Hero() {
+export default function Hero({ onOpenModal }) {
   return (
     <section id="home" className="relative overflow-hidden">
       {/* Background image */}
@@ -30,18 +30,20 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a
-              href="#contact"
+            <button
+              type="button"
+              onClick={() => onOpenModal("quote")}
               className="rounded-md bg-neon px-6 py-3 text-center font-semibold text-navy shadow-lg shadow-neon/40 transition hover:-translate-y-0.5 hover:shadow-neon/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
             >
               Request Trade Quote
-            </a>
-            <a
-              href="#contact"
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenModal("partner")}
               className="rounded-md border border-white/30 px-6 py-3 text-center font-semibold transition hover:border-neon hover:text-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
             >
               Become a Partner
-            </a>
+            </button>
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ const links = [
 
 const sectionHrefs = links.map((link) => link.href);
 
-export default function Navbar() {
+export default function Navbar({ onOpenModal }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useActiveSection(sectionHrefs, "#home");
 
@@ -82,12 +82,13 @@ export default function Navbar() {
           >
             Client Portal
           </a>
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => onOpenModal("quote")}
             className="rounded-md bg-neon px-4 py-2 whitespace-nowrap text-navy shadow-lg shadow-neon/40 transition hover:-translate-y-0.5 hover:shadow-neon/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
           >
             Get a Quote
-          </a>
+          </button>
         </div>
 
         {/* Mobile menu button */}
@@ -128,13 +129,16 @@ export default function Navbar() {
             >
               Client Portal
             </a>
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onOpenModal("quote");
+              }}
               className="rounded-md bg-neon py-2 text-center text-sm font-semibold text-navy transition hover:brightness-110"
             >
               Get a Quote
-            </a>
+            </button>
           </div>
         </div>
       )}

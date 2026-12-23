@@ -2,7 +2,7 @@ import { FaCheck } from "react-icons/fa";
 import { networkCta, networkHighlights } from "@/data/globalNetwork.js";
 import SectionTitle from "@/components/ui/SectionTitle.jsx";
 
-export default function GlobalNetwork() {
+export default function GlobalNetwork({ onOpenModal }) {
   return (
     <section id="network" className="flex flex-col">
       <SectionTitle title="Global Buyers & Suppliers" />
@@ -35,12 +35,13 @@ export default function GlobalNetwork() {
             ))}
           </ul>
 
-          <a
-            href={networkCta.href}
+          <button
+            type="button"
+            onClick={() => onOpenModal("partner")}
             className="inline-flex items-center justify-center rounded-md bg-neon px-4 py-2.5 text-center text-xs font-semibold text-navy shadow-[0_0_20px_rgba(34,228,245,0.5)] transition hover:-translate-y-0.5 hover:shadow-[0_0_26px_rgba(34,228,245,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
           >
             {networkCta.label}
-          </a>
+          </button>
         </div>
       </div>
     </section>

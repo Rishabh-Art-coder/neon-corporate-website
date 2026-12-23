@@ -3,17 +3,17 @@ export const ctaBannerData = {
   actions: [
     {
       label: "Request a Business Quote",
-      href: "#contact",
+      modalType: "quote",
       primary: true,
     },
     {
       label: "Become a Business Partner",
-      href: "#contact",
+      modalType: "partner",
       primary: false,
     },
     {
       label: "Submit Import / Export Enquiry",
-      href: "#contact",
+      modalType: "enquiry",
       primary: false,
     },
     {
