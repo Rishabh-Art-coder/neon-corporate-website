@@ -12,6 +12,7 @@ import Warehouse from "./sections/Warehouse/Warehouse";
 import GlobalNetwork from "./sections/GlobalNetwork/GlobalNetwork";
 import WhyChoose from "./sections/WhyChoose/WhyChoose";
 import Testimonials from "./sections/Testimonials/Testimonials";
+import CtaBanner from "./sections/CtaBanner/CtaBanner";
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
         <WhyChoose />
         <Testimonials />
       </div>
+      <CtaBanner />
     </main>
   );
 }

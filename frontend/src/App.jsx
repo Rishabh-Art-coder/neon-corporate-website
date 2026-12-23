@@ -1,4 +1,5 @@
 import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import Home from "./pages/Home/Home";
 
 export default function App() {
@@ -6,6 +7,7 @@ export default function App() {
     <>
       <Navbar />
       <Home />
+      <Footer />
     </>
   );
 }
