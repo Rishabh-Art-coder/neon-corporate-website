@@ -55,6 +55,24 @@ Built with **React 19**, **Vite 8**, and **Tailwind CSS v4**, structured using a
 
 ---
 
+## Architecture — Logic vs UI Separation
+
+This project follows **Separation of Concerns** so updates, debugging, and future backend integration stay simple and low-risk. UI components handle layout and rendering, while state, validation, and static content live in dedicated modules.
+
+| What You Want to Change | Where to Edit | Examples |
+| --- | --- | --- |
+| **Visual design, layout & responsiveness** | `frontend/src/components/`, `frontend/src/pages/Home/sections/` | `Navbar.jsx`, `Footer.jsx`, `EnquiryModal.jsx`, `TrackingForm.jsx` |
+| **Interactive state & React behavior** | `frontend/src/hooks/` | `useActiveSection.js`, `useCarousel.js`, `useEnquiryModal.js`, `useNewsletter.js`, `useTrackingForm.js` |
+| **Pure helper & validation logic** | `frontend/src/utils/` | `validators.js` (`isValidEmail`) |
+| **Copy, links, labels & card lists** | `frontend/src/data/` | `services.js`, `products.js`, `compliance.js`, `footer.js`, `testimonials.js` |
+
+### Why This Helps
+- **Easier updates:** Change text or links in `data/` without touching JSX, or refine styles in components without risking business logic.
+- **Reusable logic:** Validation and interactive hooks (like `isValidEmail` and `useEnquiryModal`) are shared across multiple sections.
+- **Backend-ready:** When APIs are added later, network calls can be connected inside a `services/` layer and hooks without rewriting UI components.
+
+---
+
 ## Folder Structure
 
 ```text
