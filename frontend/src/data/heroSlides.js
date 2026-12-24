@@ -22,7 +22,7 @@ export const heroSlides = [
   {
     id: "supply-chain",
     badge: "PROCUREMENT & WAREHOUSING",
-    headline: "VERIFIED SOURCING &",
+    headline: "VERIFIED SOURCING",
     accent: "SUPPLY CHAIN SOLUTIONS",
     description:
       "Structured Supplier Coordination, Quality Assurance Checks, Warehousing & Final Delivery Management.",

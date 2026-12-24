@@ -28,7 +28,7 @@ export default function TrackingForm() {
         <div
           role="tablist"
           aria-label="Shipment and enquiry options"
-          className="mt-3 flex gap-4 overflow-x-auto border-b border-white/10 text-sm whitespace-nowrap sm:gap-6"
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-b border-white/10 text-xs whitespace-nowrap sm:flex-nowrap sm:gap-6 sm:text-sm"
         >
           {trackingTabs.map((tab) => {
             const slug = tabSlug(tab);
