@@ -123,7 +123,8 @@ neon-corporate-website/
 ### Local Development
 
 ```bash
-cd frontend
+git clone https://github.com/Rishabh-Art-coder/neon-corporate-website.git
+cd neon-corporate-website/frontend
 npm install
 npm run dev
 ```
