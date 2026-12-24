@@ -7,5 +7,4 @@ export const networkHighlights = [
 
 export const networkCta = {
   label: "Register as Buyer / Supplier",
-  href: "#contact",
 };
