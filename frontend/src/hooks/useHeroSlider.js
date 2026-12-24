@@ -30,7 +30,7 @@ export function useHeroSlider(totalSlides, intervalMs = 6000) {
 
     const timer = window.setInterval(nextSlide, intervalMs);
     return () => window.clearInterval(timer);
-  }, [isPaused, totalSlides, intervalMs, nextSlide]);
+  }, [isPaused, totalSlides, intervalMs, activeIndex, nextSlide]);
 
   return {
     activeIndex,

@@ -14,8 +14,6 @@ export default function Hero({ onOpenModal }) {
       aria-label="Global trade highlights"
       onMouseEnter={pause}
       onMouseLeave={resume}
-      onFocusCapture={pause}
-      onBlurCapture={resume}
       className="relative overflow-hidden bg-navy"
     >
       {/* Crossfading background slides */}
@@ -25,7 +23,7 @@ export default function Hero({ onOpenModal }) {
           <div
             key={slide.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 bg-cover bg-right transition-all duration-1000 ease-out ${
+            className={`absolute inset-0 bg-cover bg-right transition-all duration-500 ease-out ${
               isActive ? "scale-100 opacity-100" : "scale-105 opacity-0"
             }`}
             style={{ backgroundImage: `url('${slide.image}')` }}

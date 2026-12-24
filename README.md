@@ -9,7 +9,7 @@ Built with **React 19**, **Vite 8**, and **Tailwind CSS v4**, structured using a
 ## Project Scope (All 17 Homepage Sections)
 
 1. **Corporate Header & Navigation** — Sticky navbar with Neon brand logo, 6 core links, scroll-spy active highlighting, responsive mobile menu (`Escape` key support), and working CTA actions.
-2. **Global Trade Hero Section** — Full-width logistics visual, headline, value proposition, dual CTA buttons, and interactive **Track Shipment / Request Quote / Trade Enquiry** panel with multi-modal transport options.
+2. **Global Trade Hero Section** — Interactive 3-slide hero banner (4s auto-advance with hover pause, smooth crossfade, dot/arrow controls, and reduced-motion support), headline, value proposition, dual CTA buttons, and interactive **Track Shipment / Request Quote / Trade Enquiry** panel with multi-modal transport options.
 3. **Our Comprehensive Services** — Sea Freight, Air Freight, Land Transportation, Warehouse & Distribution, and Customs Clearance.
 4. **Explore Our Global Product Portfolio** — Agricultural Products, Industrial Machinery, Textiles & Garments, Electronics & Electrical, Raw Materials, Consumer Goods, and additional specialized categories.
 5. **Procurement Solutions** — Global Supplier Sourcing, Product Procurement, Supplier Identification, Price Negotiation Support, Purchase Coordination, and Bulk Order Procurement.
@@ -32,6 +32,7 @@ Built with **React 19**, **Vite 8**, and **Tailwind CSS v4**, structured using a
 
 - **Separation of Concerns:** UI components stay focused on presentation while React state/effects live in `src/hooks/`, pure validation helpers live in `src/utils/`, and static content lives in `src/data/`.
 - **Interactive Client-Side Workflows:**
+  - Auto-advancing **Hero Slideshow** (3 custom logistics visuals, hover pause, Prev/Next & dot controls).
   - Tabbed **Track Shipment / Request Quote / Trade Enquiry** form with trimmed required-field validation and inline feedback.
   - Shared **Enquiry Modal** (`Business Quote`, `Partnership`, `Import / Export`) triggered from CTAs across the Navbar, Hero, Global Network, CTA Banner, and Footer.
   - **Newsletter Form** with email format validation and honest demo confirmation.
@@ -62,7 +63,7 @@ This project follows **Separation of Concerns** so updates, debugging, and futur
 | What You Want to Change | Where to Edit | Examples |
 | --- | --- | --- |
 | **Visual design, layout & responsiveness** | `frontend/src/components/`, `frontend/src/pages/Home/sections/` | `Navbar.jsx`, `Footer.jsx`, `EnquiryModal.jsx`, `TrackingForm.jsx` |
-| **Interactive state & React behavior** | `frontend/src/hooks/` | `useActiveSection.js`, `useCarousel.js`, `useEnquiryModal.js`, `useNewsletter.js`, `useTrackingForm.js` |
+| **Interactive state & React behavior** | `frontend/src/hooks/` | `useActiveSection.js`, `useCarousel.js`, `useEnquiryModal.js`, `useHeroSlider.js`, `useNewsletter.js`, `useTrackingForm.js` |
 | **Pure helper & validation logic** | `frontend/src/utils/` | `validators.js` (`isValidEmail`) |
 | **Copy, links, labels & card lists** | `frontend/src/data/` | `services.js`, `products.js`, `compliance.js`, `footer.js`, `testimonials.js` |
 
@@ -102,6 +103,7 @@ neon-corporate-website/
         │   ├── useActiveSection.js
         │   ├── useCarousel.js
         │   ├── useEnquiryModal.js
+        │   ├── useHeroSlider.js
         │   ├── useNewsletter.js
         │   └── useTrackingForm.js
         ├── utils/                 # Pure helper functions
